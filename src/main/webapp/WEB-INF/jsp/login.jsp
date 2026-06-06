@@ -12,7 +12,7 @@
 <div class="login-container">
 
     <div class="brand-section">
-        <h1>🏥 HMS</h1>
+        <h1>HMS</h1>
         <h2>Hospital Management System</h2>
         <p>Manage Patients, Doctors, Appointments & Billing</p>
     </div>
