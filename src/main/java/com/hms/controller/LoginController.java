@@ -8,6 +8,9 @@ public class LoginController {
 
     @GetMapping("/login")
     public String login() {
+
+        System.out.println("LOGIN CONTROLLER HIT");
+
         return "login";
     }
 }

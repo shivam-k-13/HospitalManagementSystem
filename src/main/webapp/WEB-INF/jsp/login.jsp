@@ -21,7 +21,7 @@
 
         <h2>Sign In</h2>
 
-        <form>
+        <form action="/authenticate" method="post">
 
             <div class="form-group">
                 <input type="text"
