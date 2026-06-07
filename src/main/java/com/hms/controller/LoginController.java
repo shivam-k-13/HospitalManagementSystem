@@ -6,11 +6,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class LoginController {
 
+    @GetMapping("/")
+    public String home() {
+        return "redirect:/login";
+    }
+
     @GetMapping("/login")
     public String login() {
-
-        System.out.println("LOGIN CONTROLLER HIT");
-
+        System.out.println("Login Controller Hit");
         return "login";
     }
 }
