@@ -60,6 +60,7 @@ public class SecurityConfig {
                                 "/",
                                 "/login",
                                 "/authenticate",
+                                "/register/**",
                                 "/css/**",
                                 "/js/**",
                                 "/images/**",
