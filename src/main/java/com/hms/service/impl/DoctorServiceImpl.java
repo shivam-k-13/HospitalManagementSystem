@@ -57,6 +57,7 @@ public class DoctorServiceImpl implements DoctorService {
         Doctor existingDoctor = doctorRepository.findById(doctorId)
                 .orElseThrow(() -> new RuntimeException("Doctor not found with ID: " + doctorId));
 
+        existingDoctor.setUser(updatedDoctor.getUser());
         existingDoctor.setName(updatedDoctor.getName());
         existingDoctor.setSpecialization(updatedDoctor.getSpecialization());
         existingDoctor.setContactNumber(updatedDoctor.getContactNumber());
