@@ -172,3 +172,69 @@ button:hover {
         grid-column: span 1;
     }
 }
+/* ================= DARK MODE - PATIENT REGISTER ================= */
+
+@media (prefers-color-scheme: dark) {
+
+    body {
+        background: #020617;
+        color: #e5e7eb;
+    }
+
+    .register-page {
+        background: #020617;
+    }
+
+    .register-left {
+        background: linear-gradient(180deg, #020617, #0f172a);
+        color: #f8fafc;
+    }
+
+    .register-left p,
+    .info-box li {
+        color: #cbd5e1;
+    }
+
+    .info-box {
+        background: rgba(15, 23, 42, 0.85);
+        border-color: #334155;
+    }
+
+    .register-card {
+        background: #020617;
+        color: #f8fafc;
+    }
+
+    .register-card h2,
+    .form-group label {
+        color: #f8fafc;
+    }
+
+    .subtitle,
+    .login-link {
+        color: #cbd5e1;
+    }
+
+    .form-group input,
+    .form-group select {
+        background: #111827;
+        color: #f8fafc;
+        border-color: #334155;
+    }
+
+    .form-group input::placeholder {
+        color: #94a3b8;
+    }
+
+    .login-link a {
+        color: #60a5fa;
+    }
+
+    button {
+        background: #2563eb;
+    }
+
+    button:hover {
+        background: #1d4ed8;
+    }
+}

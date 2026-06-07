@@ -304,3 +304,80 @@ body {
         padding: 0 22px;
     }
 }
+
+/* ================= DARK MODE - ADMIN DASHBOARD ================= */
+
+@media (prefers-color-scheme: dark) {
+
+    body {
+        background: #020617;
+        color: #e5e7eb;
+    }
+
+    .hms-admin-page {
+        background: #020617;
+    }
+
+    .hms-sidebar {
+        background: linear-gradient(180deg, #020617, #0f172a);
+        border-right: 1px solid #1e293b;
+    }
+
+    .hms-logo h1,
+    .hms-topbar h2,
+    .hms-heading h1,
+    .hms-panel h3,
+    .hms-card h2,
+    .hms-card h4 {
+        color: #f8fafc;
+    }
+
+    .hms-logo p,
+    .hms-heading p,
+    .hms-card span,
+    .hms-activity li {
+        color: #cbd5e1;
+    }
+
+    .hms-topbar,
+    .hms-card,
+    .hms-panel {
+        background: #0f172a;
+        border-color: #1e293b;
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .hms-topbar {
+        border-bottom: 1px solid #1e293b;
+    }
+
+    .hms-nav a {
+        color: #cbd5e1;
+    }
+
+    .hms-nav a:hover,
+    .hms-nav a.active {
+        background: #2563eb;
+        color: white;
+    }
+
+    .hms-action {
+        background: #111827;
+        color: #e5e7eb;
+        border-color: #334155;
+    }
+
+    .hms-action:hover {
+        background: #2563eb;
+        color: white;
+    }
+
+    .hms-role-badge {
+        background: #1e3a8a;
+        color: #dbeafe;
+    }
+
+    .hms-activity li {
+        border-bottom-color: #1e293b;
+    }
+}

@@ -305,3 +305,80 @@ body {
         padding: 0 22px;
     }
 }
+
+/* ================= DARK MODE - ROLE DASHBOARDS ================= */
+
+@media (prefers-color-scheme: dark) {
+
+    body {
+        background: #020617;
+        color: #e5e7eb;
+    }
+
+    .hms-role-page {
+        background: #020617;
+    }
+
+    .hms-role-sidebar {
+        background: linear-gradient(180deg, #020617, #0f172a);
+        border-right: 1px solid #1e293b;
+    }
+
+    .hms-role-logo h1,
+    .hms-role-topbar h2,
+    .hms-role-heading h1,
+    .hms-role-panel h3,
+    .hms-role-card h2,
+    .hms-role-card h4 {
+        color: #f8fafc;
+    }
+
+    .hms-role-logo p,
+    .hms-role-heading p,
+    .hms-role-card span,
+    .hms-role-list li {
+        color: #cbd5e1;
+    }
+
+    .hms-role-topbar,
+    .hms-role-card,
+    .hms-role-panel {
+        background: #0f172a;
+        border-color: #1e293b;
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .hms-role-topbar {
+        border-bottom: 1px solid #1e293b;
+    }
+
+    .hms-role-nav a {
+        color: #cbd5e1;
+    }
+
+    .hms-role-nav a:hover,
+    .hms-role-nav a.active {
+        background: #2563eb;
+        color: white;
+    }
+
+    .hms-role-action {
+        background: #111827;
+        color: #e5e7eb;
+        border-color: #334155;
+    }
+
+    .hms-role-action:hover {
+        background: #2563eb;
+        color: white;
+    }
+
+    .hms-role-badge {
+        background: #1e3a8a;
+        color: #dbeafe;
+    }
+
+    .hms-role-list li {
+        border-bottom-color: #1e293b;
+    }
+}
