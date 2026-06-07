@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <title>Patient Dashboard | HMS</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/role-dashboard.css">
+
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/role-dashboard.css">
 </head>
 <body>
 
@@ -19,12 +20,21 @@
         <p class="hms-role-menu-title">Patient Menu</p>
 
         <ul class="hms-role-nav">
-            <li><a href="/patient/dashboard" class="active">Dashboard</a></li>
-            <li><a href="#">Book Appointment</a></li>
-            <li><a href="#">My Doctors</a></li>
-            <li><a href="#">Treatment Progress</a></li>
-            <li><a href="#">Medical History</a></li>
-            <li><a href="#">Bills</a></li>
+            <li>
+                <a class="active" href="${pageContext.request.contextPath}/patient/dashboard">Dashboard</a>
+            </li>
+
+            <li>
+                <a href="${pageContext.request.contextPath}/patient/appointments">Appointments</a>
+            </li>
+
+            <li>
+                <a href="${pageContext.request.contextPath}/patient/treatments">Treatments</a>
+            </li>
+
+            <li>
+                <a href="${pageContext.request.contextPath}/patient/bills">Bills</a>
+            </li>
         </ul>
     </aside>
 
@@ -35,7 +45,7 @@
 
             <div class="hms-role-user-area">
                 <span class="hms-role-badge">PATIENT</span>
-                <a href="/logout" class="hms-role-logout">Logout</a>
+                <a class="hms-role-logout" href="${pageContext.request.contextPath}/logout">Logout</a>
             </div>
         </header>
 
@@ -43,37 +53,37 @@
 
             <div class="hms-role-heading">
                 <h1>Welcome, Patient</h1>
-                <p>Book appointments, track treatment progress, view bills and access medical records.</p>
+                <p>View appointments, treatment progress, billing details and hospital records.</p>
             </div>
 
             <div class="hms-role-stats">
 
                 <div class="hms-role-card">
-                    <div class="hms-role-icon hms-blue">BK</div>
-                    <h4>Upcoming Appointment</h4>
-                    <h2>0</h2>
-                    <span>Booking module pending</span>
+                    <div class="hms-role-icon hms-blue">AP</div>
+                    <h4>Appointments</h4>
+                    <h2>View</h2>
+                    <span>Check appointment schedule</span>
                 </div>
 
                 <div class="hms-role-card">
-                    <div class="hms-role-icon hms-green">DR</div>
-                    <h4>Assigned Doctors</h4>
-                    <h2>0</h2>
-                    <span>Doctor module pending</span>
+                    <div class="hms-role-icon hms-green">TR</div>
+                    <h4>Treatments</h4>
+                    <h2>View</h2>
+                    <span>Track treatment progress</span>
                 </div>
 
                 <div class="hms-role-card">
-                    <div class="hms-role-icon hms-orange">TP</div>
-                    <h4>Treatment Progress</h4>
-                    <h2>0%</h2>
-                    <span>Treatment module pending</span>
+                    <div class="hms-role-icon hms-orange">BL</div>
+                    <h4>Bills</h4>
+                    <h2>View</h2>
+                    <span>Check payment status</span>
                 </div>
 
                 <div class="hms-role-card">
-                    <div class="hms-role-icon hms-purple">BL</div>
-                    <h4>Pending Bills</h4>
-                    <h2>0</h2>
-                    <span>Billing module pending</span>
+                    <div class="hms-role-icon hms-purple">OK</div>
+                    <h4>Portal Status</h4>
+                    <h2>Live</h2>
+                    <span>Patient portal is active</span>
                 </div>
 
             </div>
@@ -84,21 +94,32 @@
                     <h3>Quick Actions</h3>
 
                     <div class="hms-role-actions">
-                        <a href="#" class="hms-role-action">Book Appointment</a>
-                        <a href="#" class="hms-role-action">View Doctors</a>
-                        <a href="#" class="hms-role-action">View Treatment Progress</a>
-                        <a href="#" class="hms-role-action">View Bills</a>
+                        <a class="hms-role-action" href="${pageContext.request.contextPath}/patient/appointments">
+                            View Appointments
+                        </a>
+
+                        <a class="hms-role-action" href="${pageContext.request.contextPath}/patient/treatments">
+                            View Treatments
+                        </a>
+
+                        <a class="hms-role-action" href="${pageContext.request.contextPath}/patient/bills">
+                            View Bills
+                        </a>
+
+                        <a class="hms-role-action" href="${pageContext.request.contextPath}/patient/dashboard">
+                            Refresh Dashboard
+                        </a>
                     </div>
                 </div>
 
                 <div class="hms-role-panel">
-                    <h3>Health Timeline</h3>
+                    <h3>Patient Summary</h3>
 
                     <ul class="hms-role-list">
                         <li>Patient dashboard loaded successfully.</li>
-                        <li>Appointment booking will be connected soon.</li>
-                        <li>Treatment progress timeline will be added later.</li>
-                        <li>Billing and invoices will be linked after billing module.</li>
+                        <li>Appointment view is connected.</li>
+                        <li>Treatment progress view is connected.</li>
+                        <li>Billing view is connected.</li>
                     </ul>
                 </div>
 
