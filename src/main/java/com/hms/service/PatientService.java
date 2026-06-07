@@ -13,6 +13,8 @@ public interface PatientService {
 
     Optional<Patient> getPatientById(Long patientId);
 
+    Optional<Patient> getPatientByUsername(String username);
+
     Patient updatePatient(Long patientId, Patient patient);
 
     void deletePatient(Long patientId);

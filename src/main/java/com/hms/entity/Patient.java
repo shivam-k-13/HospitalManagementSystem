@@ -14,6 +14,10 @@ public class Patient {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long patientId;
 
+    @OneToOne
+    @JoinColumn(name = "user_id", unique = true)
+    private User user;
+
     @NotBlank(message = "Patient name is required")
     @Column(nullable = false, length = 100)
     private String name;
@@ -57,6 +61,14 @@ public class Patient {
         this.patientId = patientId;
     }
 
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
     public String getName() {
         return name;
     }
@@ -96,7 +108,7 @@ public class Patient {
     public void setEmail(String email) {
         this.email = email;
     }
-    
+
     public String getBloodGroup() {
         return bloodGroup;
     }

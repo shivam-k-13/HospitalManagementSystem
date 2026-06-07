@@ -43,6 +43,34 @@ public class TreatmentServiceImpl implements TreatmentService {
     }
 
     @Override
+    public List<Treatment> getTreatmentsByDoctorUsername(String username) {
+        Optional<Doctor> doctorOptional = doctorRepository.findByUserUsername(username);
+
+        if (doctorOptional.isEmpty()) {
+            return List.of();
+        }
+
+        return treatmentRepository.findByDoctor(doctorOptional.get())
+                .stream()
+                .sorted(Comparator.comparing(Treatment::getTreatmentId).reversed())
+                .toList();
+    }
+
+    @Override
+    public List<Treatment> getTreatmentsByPatientUsername(String username) {
+        Optional<Patient> patientOptional = patientRepository.findByUserUsername(username);
+
+        if (patientOptional.isEmpty()) {
+            return List.of();
+        }
+
+        return treatmentRepository.findByPatient(patientOptional.get())
+                .stream()
+                .sorted(Comparator.comparing(Treatment::getTreatmentId).reversed())
+                .toList();
+    }
+
+    @Override
     public Treatment saveTreatment(Treatment treatment, Long patientId, Long doctorId, Long appointmentId) {
 
         Patient patient = patientRepository.findById(patientId)

@@ -9,6 +9,10 @@ public interface TreatmentService {
 
     List<Treatment> getAllTreatments();
 
+    List<Treatment> getTreatmentsByDoctorUsername(String username);
+
+    List<Treatment> getTreatmentsByPatientUsername(String username);
+
     Treatment saveTreatment(Treatment treatment, Long patientId, Long doctorId, Long appointmentId);
 
     Optional<Treatment> getTreatmentById(Long treatmentId);

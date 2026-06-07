@@ -37,6 +37,34 @@ public class AppointmentServiceImpl implements AppointmentService {
     }
 
     @Override
+    public List<Appointment> getAppointmentsByDoctorUsername(String username) {
+        Optional<Doctor> doctorOptional = doctorRepository.findByUserUsername(username);
+
+        if (doctorOptional.isEmpty()) {
+            return List.of();
+        }
+
+        return appointmentRepository.findByDoctor(doctorOptional.get())
+                .stream()
+                .sorted(Comparator.comparing(Appointment::getAppointmentId).reversed())
+                .toList();
+    }
+
+    @Override
+    public List<Appointment> getAppointmentsByPatientUsername(String username) {
+        Optional<Patient> patientOptional = patientRepository.findByUserUsername(username);
+
+        if (patientOptional.isEmpty()) {
+            return List.of();
+        }
+
+        return appointmentRepository.findByPatient(patientOptional.get())
+                .stream()
+                .sorted(Comparator.comparing(Appointment::getAppointmentId).reversed())
+                .toList();
+    }
+
+    @Override
     public Appointment saveAppointment(Appointment appointment, Long patientId, Long doctorId) {
 
         Patient patient = patientRepository.findById(patientId)

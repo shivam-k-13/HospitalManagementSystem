@@ -44,6 +44,20 @@ public class BillServiceImpl implements BillService {
     }
 
     @Override
+    public List<Bill> getBillsByPatientUsername(String username) {
+        Optional<Patient> patientOptional = patientRepository.findByUserUsername(username);
+
+        if (patientOptional.isEmpty()) {
+            return List.of();
+        }
+
+        return billRepository.findByPatient(patientOptional.get())
+                .stream()
+                .sorted(Comparator.comparing(Bill::getBillId).reversed())
+                .toList();
+    }
+
+    @Override
     public Bill saveBill(Bill bill, Long patientId, Long appointmentId, Long treatmentId) {
 
         Patient patient = patientRepository.findById(patientId)
@@ -51,8 +65,9 @@ public class BillServiceImpl implements BillService {
 
         bill.setPatient(patient);
 
-        attachOptionalReferences(bill, appointmentId, treatmentId);
-        prepareBillDefaultsAndTotal(bill);
+        setOptionalAppointment(bill, appointmentId);
+        setOptionalTreatment(bill, treatmentId);
+        applyDefaultsAndCalculateTotal(bill);
 
         return billRepository.save(bill);
     }
@@ -80,8 +95,9 @@ public class BillServiceImpl implements BillService {
         existingBill.setBillDate(updatedBill.getBillDate());
         existingBill.setNotes(updatedBill.getNotes());
 
-        attachOptionalReferences(existingBill, appointmentId, treatmentId);
-        prepareBillDefaultsAndTotal(existingBill);
+        setOptionalAppointment(existingBill, appointmentId);
+        setOptionalTreatment(existingBill, treatmentId);
+        applyDefaultsAndCalculateTotal(existingBill);
 
         return billRepository.save(existingBill);
     }
@@ -96,26 +112,33 @@ public class BillServiceImpl implements BillService {
         return billRepository.count();
     }
 
-    private void attachOptionalReferences(Bill bill, Long appointmentId, Long treatmentId) {
+    private void setOptionalAppointment(Bill bill, Long appointmentId) {
 
-        if (appointmentId != null && appointmentId > 0) {
-            Appointment appointment = appointmentRepository.findById(appointmentId)
-                    .orElseThrow(() -> new RuntimeException("Appointment not found with ID: " + appointmentId));
-            bill.setAppointment(appointment);
-        } else {
+        if (appointmentId == null || appointmentId <= 0) {
             bill.setAppointment(null);
+            return;
         }
 
-        if (treatmentId != null && treatmentId > 0) {
-            Treatment treatment = treatmentRepository.findById(treatmentId)
-                    .orElseThrow(() -> new RuntimeException("Treatment not found with ID: " + treatmentId));
-            bill.setTreatment(treatment);
-        } else {
-            bill.setTreatment(null);
-        }
+        Appointment appointment = appointmentRepository.findById(appointmentId)
+                .orElseThrow(() -> new RuntimeException("Appointment not found with ID: " + appointmentId));
+
+        bill.setAppointment(appointment);
     }
 
-    private void prepareBillDefaultsAndTotal(Bill bill) {
+    private void setOptionalTreatment(Bill bill, Long treatmentId) {
+
+        if (treatmentId == null || treatmentId <= 0) {
+            bill.setTreatment(null);
+            return;
+        }
+
+        Treatment treatment = treatmentRepository.findById(treatmentId)
+                .orElseThrow(() -> new RuntimeException("Treatment not found with ID: " + treatmentId));
+
+        bill.setTreatment(treatment);
+    }
+
+    private void applyDefaultsAndCalculateTotal(Bill bill) {
 
         if (bill.getBillDate() == null) {
             bill.setBillDate(LocalDate.now());
@@ -125,25 +148,25 @@ public class BillServiceImpl implements BillService {
             bill.setPaymentStatus("UNPAID");
         }
 
-        BigDecimal consultationFee = safeAmount(bill.getConsultationFee());
-        BigDecimal medicineCharges = safeAmount(bill.getMedicineCharges());
-        BigDecimal roomCharges = safeAmount(bill.getRoomCharges());
-        BigDecimal otherCharges = safeAmount(bill.getOtherCharges());
+        BigDecimal consultationFee = valueOrZero(bill.getConsultationFee());
+        BigDecimal medicineCharges = valueOrZero(bill.getMedicineCharges());
+        BigDecimal roomCharges = valueOrZero(bill.getRoomCharges());
+        BigDecimal otherCharges = valueOrZero(bill.getOtherCharges());
 
         bill.setConsultationFee(consultationFee);
         bill.setMedicineCharges(medicineCharges);
         bill.setRoomCharges(roomCharges);
         bill.setOtherCharges(otherCharges);
 
-        bill.setTotalAmount(
-                consultationFee
-                        .add(medicineCharges)
-                        .add(roomCharges)
-                        .add(otherCharges)
-        );
+        BigDecimal totalAmount = consultationFee
+                .add(medicineCharges)
+                .add(roomCharges)
+                .add(otherCharges);
+
+        bill.setTotalAmount(totalAmount);
     }
 
-    private BigDecimal safeAmount(BigDecimal amount) {
+    private BigDecimal valueOrZero(BigDecimal amount) {
         return amount == null ? BigDecimal.ZERO : amount;
     }
 }

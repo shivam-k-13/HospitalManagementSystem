@@ -9,6 +9,10 @@ public interface AppointmentService {
 
     List<Appointment> getAllAppointments();
 
+    List<Appointment> getAppointmentsByDoctorUsername(String username);
+
+    List<Appointment> getAppointmentsByPatientUsername(String username);
+
     Appointment saveAppointment(Appointment appointment, Long patientId, Long doctorId);
 
     Optional<Appointment> getAppointmentById(Long appointmentId);

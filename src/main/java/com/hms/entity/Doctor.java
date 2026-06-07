@@ -16,6 +16,10 @@ public class Doctor {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long doctorId;
 
+    @OneToOne
+    @JoinColumn(name = "user_id", unique = true)
+    private User user;
+
     @NotBlank(message = "Doctor name is required")
     @Column(nullable = false, length = 100)
     private String name;
@@ -55,6 +59,14 @@ public class Doctor {
         this.doctorId = doctorId;
     }
 
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
     public String getName() {
         return name;
     }
@@ -86,7 +98,7 @@ public class Doctor {
     public void setEmail(String email) {
         this.email = email;
     }
-    
+
     public String getAvailabilitySchedule() {
         return availabilitySchedule;
     }

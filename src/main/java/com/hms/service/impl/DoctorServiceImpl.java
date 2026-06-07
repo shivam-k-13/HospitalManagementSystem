@@ -47,6 +47,11 @@ public class DoctorServiceImpl implements DoctorService {
     }
 
     @Override
+    public Optional<Doctor> getDoctorByUsername(String username) {
+        return doctorRepository.findByUserUsername(username);
+    }
+
+    @Override
     public Doctor updateDoctor(Long doctorId, Doctor updatedDoctor) {
 
         Doctor existingDoctor = doctorRepository.findById(doctorId)

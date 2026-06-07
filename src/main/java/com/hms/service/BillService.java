@@ -9,6 +9,8 @@ public interface BillService {
 
     List<Bill> getAllBills();
 
+    List<Bill> getBillsByPatientUsername(String username);
+
     Bill saveBill(Bill bill, Long patientId, Long appointmentId, Long treatmentId);
 
     Optional<Bill> getBillById(Long billId);

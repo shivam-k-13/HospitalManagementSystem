@@ -3,6 +3,7 @@ package com.hms.controller;
 import com.hms.service.AppointmentService;
 import com.hms.service.BillService;
 import com.hms.service.TreatmentService;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,20 +24,32 @@ public class PatientPortalController {
     }
 
     @GetMapping("/patient/appointments")
-    public String patientAppointments(Model model) {
-        model.addAttribute("appointments", appointmentService.getAllAppointments());
+    public String patientAppointments(Authentication authentication, Model model) {
+        String username = authentication.getName();
+
+        model.addAttribute("appointments",
+                appointmentService.getAppointmentsByPatientUsername(username));
+
         return "patient/appointments";
     }
 
     @GetMapping("/patient/treatments")
-    public String patientTreatments(Model model) {
-        model.addAttribute("treatments", treatmentService.getAllTreatments());
+    public String patientTreatments(Authentication authentication, Model model) {
+        String username = authentication.getName();
+
+        model.addAttribute("treatments",
+                treatmentService.getTreatmentsByPatientUsername(username));
+
         return "patient/treatments";
     }
 
     @GetMapping("/patient/bills")
-    public String patientBills(Model model) {
-        model.addAttribute("bills", billService.getAllBills());
+    public String patientBills(Authentication authentication, Model model) {
+        String username = authentication.getName();
+
+        model.addAttribute("bills",
+                billService.getBillsByPatientUsername(username));
+
         return "patient/bills";
     }
 }
