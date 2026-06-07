@@ -19,16 +19,41 @@
         <p class="menu-title">Admin Menu</p>
 
         <ul class="nav">
-            <li><a href="/admin/dashboard">Dashboard</a></li>
-            <li><a href="/admin/doctors">Doctors</a></li>
-            <li><a href="/admin/patients">Patients</a></li>
-            <li><a href="/admin/appointments">Appointments</a></li>
-            <li><a class="active" href="/admin/wards">Wards</a></li>
-            <li><a href="#">Beds</a></li>
-            <li><a href="#">Medications</a></li>
-            <li><a href="#">Treatments</a></li>
-            <li><a href="#">Billing</a></li>
-            <li><a href="#">Reports</a></li>
+            <li>
+                <a href="${pageContext.request.contextPath}/admin/dashboard">Dashboard</a>
+            </li>
+
+            <li>
+                <a href="${pageContext.request.contextPath}/admin/doctors">Doctors</a>
+            </li>
+
+            <li>
+                <a href="${pageContext.request.contextPath}/admin/patients">Patients</a>
+            </li>
+
+            <li>
+                <a href="${pageContext.request.contextPath}/admin/appointments">Appointments</a>
+            </li>
+
+            <li>
+                <a href="${pageContext.request.contextPath}/admin/wards">Wards &amp; Beds</a>
+            </li>
+
+            <li>
+                <a href="#">Medications</a>
+            </li>
+
+            <li>
+                <a href="${pageContext.request.contextPath}/admin/treatments">Treatments</a>
+            </li>
+
+            <li>
+                <a href="${pageContext.request.contextPath}/admin/bills">Billing</a>
+            </li>
+
+            <li>
+                <a href="#">Reports</a>
+            </li>
         </ul>
     </aside>
 
